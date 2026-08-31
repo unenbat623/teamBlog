@@ -1,5 +1,11 @@
 {
-  "dependencies": {
-    "moment": "^2.29.4"
+  "name": "teamblog-root",
+  "version": "2.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "npm run dev --prefix blogs",
+    "build": "npm run build --prefix blogs",
+    "start": "npm run start --prefix blogs",
+    "lint": "npm run lint --prefix blogs"
   }
 }

@@ -1,12 +1,8 @@
-import moment from "moment";
-
-export const formatDate = (dateStr) => {
-  const dt = moment(dateStr).format("yyyy-MM-DD");
-  return dt;
-};
+// Backward-compatible exports from utils/api.js
+export * from "./api";
 
 export const getData = async (url) => {
   const res = await fetch(url);
-  const data = await res.json();
-  return data;
+  if (!res.ok) throw new Error("Failed to fetch data");
+  return res.json();
 };
