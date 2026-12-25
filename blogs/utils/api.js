@@ -2,6 +2,10 @@
 
 const API_BASE = "https://dev.to/api";
 
+// dev.to rejects requests without a User-Agent, and Workers do not send one.
+const SERVER_FETCH_OPTIONS =
+  typeof window === "undefined" ? { headers: { "User-Agent": "teamBlog" } } : undefined;
+
 export const POPULAR_TAGS = [
   { label: "All Topics", value: "" },
   { label: "React", value: "react" },
@@ -63,7 +67,7 @@ export async function fetchArticles({
       params.append("state", state);
     }
 
-    const res = await fetch(`${API_BASE}/articles?${params.toString()}`);
+    const res = await fetch(`${API_BASE}/articles?${params.toString()}`, SERVER_FETCH_OPTIONS);
     if (!res.ok) {
       throw new Error(`Failed to fetch articles: ${res.statusText}`);
     }
@@ -81,7 +85,7 @@ export async function fetchArticles({
  */
 export async function fetchArticleById(id) {
   try {
-    const res = await fetch(`${API_BASE}/articles/${id}`);
+    const res = await fetch(`${API_BASE}/articles/${id}`, SERVER_FETCH_OPTIONS);
     if (!res.ok) {
       throw new Error(`Article not found: ${res.status}`);
     }
@@ -105,6 +109,7 @@ export function formatDate(dateString) {
       month: "short",
       day: "numeric",
       year: "numeric",
+      timeZone: "UTC", // same text on the server and in every browser
     });
   } catch {
     return "Recently";
