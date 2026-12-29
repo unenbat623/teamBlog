@@ -187,3 +187,14 @@
   border-radius: 1rem;
   margin: 2rem 0;
 }
+
+/* Long links, words and tables must not push the page wider than a phone. */
+.blog-content {
+  overflow-wrap: anywhere;
+}
+
+.blog-content table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+}
